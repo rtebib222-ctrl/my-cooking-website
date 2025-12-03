@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع الطبخ الشامل</title>
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span>🦊</span> موقع الطبخ الشامل
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">🏠 الرئيسية</a></li>
+            <li><a href="#recipes">📖 الوصفات</a></li>
+            <li><a href="#categories">🍽️ الفئات</a></li>
+            <li><a href="games.html">🎮 الألعاب</a></li>
+            <li><a href="#health">💊 وصفات صحية</a></li>
+            <li><a href="#tips">💡 نصائح</a></li>
+            <li><a href="#contact">📞 تواصل</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="container">
+            <h2 style="margin-bottom: 20px; color: #333;">ابحث عن وصفتك المفضلة</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="ابحث عن وصفات، مكونات، أو أطباق...">
+                <button>🔍 بحث</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1>اكتشف عالم الطبخ الممتع</h1>
+            <p>وصفات شهية، ألعاب تفاعلية، ونصائح صحية - كل ما تحتاجه في مكان واحد</p>
+        </div>
+    </div>
+
+    <!-- Featured Recipe -->
+    <section class="featured-recipe">
+        <div class="container">
+            <h2 class="section-title">وصفة اليوم</h2>
+            <div class="recipe-showcase">
+                <div class="recipe-image">🍲</div>
+                <div class="recipe-info">
+                    <h2>دجاج مشوي بالأعشاب</h2>
+                    <div class="rating">⭐⭐⭐⭐⭐ (4.8)</div>
+                    <p>
+                        وصفة شهية وصحية لدجاج مشوي بنكهة الأعشاب الطبيعية. مناسبة لجميع أفراد العائلة 
+                        وسهلة التحضير. غنية بالبروتين وقليلة الدهون، مثالية للحمية الصحية.
+                    </p>
+                    <p><strong>⏱️ وقت التحضير:</strong> 45 دقيقة</p>
+                    <p><strong>👥 الحصص:</strong> 4 أشخاص</p>
+                    <a href="#" class="btn">شاهد الوصفة كاملة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">استكشف الفئات</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">🍳</div>
+                    <h3>فطور</h3>
+                    <p>ابدأ يومك بوجبة شهية ومغذية</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🍝</div>
+                    <h3>غداء</h3>
+                    <p>أطباق رئيسية لذيذة ومتنوعة</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🍰</div>
+                    <h3>حلويات</h3>
+                    <p>حلويات شرقية وغربية مميزة</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🥗</div>
+                    <h3>سلطات</h3>
+                    <p>خيارات صحية منعشة</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎮</div>
+                    <h3>ألعاب الطبخ</h3>
+                    <p>تعلم وتحدى نفسك بطريقة ممتعة</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💊</div>
+                    <h3>وصفات صحية</h3>
+                    <p>أطباق مناسبة للأمراض المزمنة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 موقع الطبخ الشامل - جميع الحقوق محفوظة</p>
+            <p>مشروع دراسي بفكرة مبتكرة 🦊✨</p>
+        </div>
+    </footer>
+
+        <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chat-label">تحدث معي! 👋</div>
+        <button class="chatbot-button" id="chatBtn">
+            🦊
+        </button>
+        
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>🦊 شيف الثعلب - مساعدك في الطبخ</h3>
+                <button class="close-chat" id="closeBtn">×</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-icon">🦊</div>
+                    <div class="message-bubble">
+                        مرحباً! أنا شيف الثعلب 🦊✨<br>
+                        كيف يمكنني مساعدتك اليوم؟
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-buttons">
+                <button class="quick-btn" data-msg="وصفات فطور">🍳 فطور</button>
+                <button class="quick-btn" data-msg="وصفات حلويات">🍰 حلويات</button>
+                <button class="quick-btn" data-msg="نصائح طبخ">💡 نصائح</button>
+                <button class="quick-btn" data-msg="وصفات صحية">🥗 صحي</button>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="اكتب رسالتك هنا...">
+                <button class="send-btn" id="sendBtn">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBtn = document.getElementById('chatBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const quickBtns = document.querySelectorAll('.quick-btn');
+        
+        // Toggle chat window
+        chatBtn.addEventListener('click', function() {
+            chatWindow.classList.toggle('show');
+            chatBtn.classList.add('bounce');
+            setTimeout(() => chatBtn.classList.remove('bounce'), 600);
+        });
+        
+        closeBtn.addEventListener('click', function() {
+            chatWindow.classList.remove('show');
+        });
+        
+        // Send message
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Quick buttons
+        quickBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const msg = this.getAttribute('data-msg');
+                sendQuickMessage(msg);
+            });
+        });
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addUserMessage(message);
+                chatInput.value = '';
+                
+                setTimeout(() => {
+                    showTyping();
+                    setTimeout(() => {
+                        hideTyping();
+                        addBotResponse(message);
+                    }, 1500);
+                }, 500);
+            }
+        }
+        
+        function sendQuickMessage(message) {
+            addUserMessage(message);
+            
+            setTimeout(() => {
+                showTyping();
+                setTimeout(() => {
+                    hideTyping();
+                    addBotResponse(message);
+                }, 1500);
+            }, 500);
+        }
+        
+        function addUserMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message user';
+            msgDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            chatMessages.appendChild(msgDiv);
+            scrollToBottom();
+        }
+        
+        function showTyping() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typing';
+            typingDiv.innerHTML = `
+                <div class="message-icon">🦊</div>
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            scrollToBottom();
+        }
+        
+        function hideTyping() {
+            const typing = document.getElementById('typing');
+            if (typing) typing.remove();
+        }
+        
+        function addBotResponse(userMsg) {
+            const response = getBotResponse(userMsg);
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message bot';
+            msgDiv.innerHTML = `
+                <div class="message-icon">🦊</div>
+                <div class="message-bubble">${response}</div>
+            `;
+            chatMessages.appendChild(msgDiv);
+            scrollToBottom();
+        }
+        
+        function getBotResponse(msg) {
+            msg = msg.toLowerCase();
+            
+            if (msg.includes('فطور')) {
+                return '🍳 رائع! إليك بعض وصفات الفطور الشهية:<br><br>• فول بالطحينة والليمون<br>• بيض مقلي بالطماطم<br>• حمص مع خبز طازج<br>• معمول بالتمر<br><br>أي وصفة تحب تعرف تفاصيلها؟ 😊';
+            }
+            else if (msg.includes('حلويات')) {
+                return '🍰 يم! عندي أفضل وصفات الحلويات:<br><br>• كنافة بالجبن<br>• بقلاوة بالفستق<br>• كيك الشوكولاتة<br>• معمول بالجوز<br>• أم علي<br><br>كلها سهلة ولذيذة! 🎂✨';
+            }
+            else if (msg.includes('نصائح') || msg.includes('نصيحة')) {
+                return '💡 نصائح ذهبية من شيف الثعلب:<br><br>🔥 سخّن المقلاة قبل الطبخ<br>🧂 تذوق الطعام أثناء الطهي<br>🥬 اغسل الخضار جيداً<br>⏰ لا تتعجل في الطبخ<br>❤️ اطبخ بحب وسيكون الطعام ألذ!';
+            }
+            else if (msg.includes('صحي') || msg.includes('دايت')) {
+                return '🥗 وصفات صحية ومغذية:<br><br>• سلطة الكينوا بالخضار<br>• سمك مشوي بالليمون<br>• شوربة الخضار<br>• صدر دجاج مشوي<br>• سموذي الفواكه<br><br>صحة وعافية! 💪';
+            }
+            else if (msg.includes('مرحبا') || msg.includes('السلام') || msg.includes('هلا')) {
+                return 'أهلاً وسهلاً! 🦊✨<br>سعيد بوجودك معي!<br>كيف يمكنني مساعدتك في عالم الطبخ اليوم؟';
+            }
+            else if (msg.includes('شكرا') || msg.includes('شكراً')) {
+                return 'العفو! 😊🦊<br>سعيد بمساعدتك!<br>أي وقت تحتاج نصيحة، أنا هنا! ✨';
+            }
+            else if (msg.includes('لعبة') || msg.includes('ألعاب')) {
+                return '🎮 عندنا ألعاب طبخ رائعة!<br><br>• تحدي تخمين المكونات<br>• سباق الوصفات<br>• ماستر شيف الافتراضي<br><br>اختر واحدة وابدأ المتعة! 🏆';
+            }
+            else {
+                return '🦊 شكراً لسؤالك!<br><br>يمكنني مساعدتك في:<br>• وصفات متنوعة<br>• نصائح طبخ<br>• وصفات صحية<br>• ألعاب الطبخ<br><br>جرب الأزرار السريعة في الأسفل! 👇';
+            }
+        }
+        
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
