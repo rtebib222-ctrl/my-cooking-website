@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألعاب الطبخ التفاعلية</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .user-info {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .level-bar {
+            background: rgba(255,255,255,0.3);
+            height: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .level-progress {
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            height: 100%;
+            transition: width 0.5s;
+        }
+        
+        .games-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .game-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .game-btn:hover {
+            transform: translateY(-5px);
+        }
+        
+        .daily-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #f45c43;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+        }
+        
+        .game-container.active {
+            display: block;
+        }
+        
+        .question {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+        
+        .option-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .option-btn.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .score {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #f45c43;
+            margin-bottom: 20px;
+        }
+        
+        .result {
+            text-align: center;
+            font-size: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .result.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .back-btn, .restart-btn {
+            background: #f45c43;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        
+        .back-btn:hover, .restart-btn:hover {
+            background: #eb3349;
+        }
+        
+        .leaderboard {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rank {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .achievement {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .difficulty-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .difficulty-btn.active {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 ألعاب الطبخ التفاعلية</h1>
+        
+        <div class="user-info">
+            <div>مرحباً <strong id="username">طاهٍ مبتدئ</strong>! 🧑‍🍳</div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalScore">0</span>
+                    <small>النقاط الكلية</small>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="userLevel">1</span>
+                    <small>المستوى</small>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="gamesPlayed">0</span>
+                    <small>ألعاب لعبت</small>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="streak">0</span>
+                    <small>أيام متتالية</small>
+                </div>
+            </div>
+            <div class="level-bar">
+                <div class="level-progress" id="levelProgress" style="width: 0%"></div>
+            </div>
+            <small>تحتاج <span id="pointsToNext">100</span> نقطة للمستوى التالي</small>
+        </div>
+        
+        <div class="games-menu" id="gamesMenu">
+            <button class="game-btn" onclick="startQuiz()">
+                🎯 اختبر معلوماتك
+                <span class="daily-badge" id="quizBadge">جديد اليوم!</span>
+            </button>
+            <button class="game-btn" onclick="startTimer()">
+                ⏰ تحدي الوقت
+            </button>
+            <button class="game-btn" onclick="startMemory()">
+                🧠 لعبة الذاكرة
+            </button>
+        </div>
+        
+        <!-- لعبة الاختبار -->
+        <div class="game-container" id="quizGame">
+            <button class="back-btn" onclick="backToMenu()">← العودة</button>
+            
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" onclick="setDifficulty('easy')">سهل</button>
+                <button class="difficulty-btn" onclick="setDifficulty('medium')">متوسط</button>
+                <button class="difficulty-btn" onclick="setDifficulty('hard')">صعب</button>
+            </div>
+            
+            <div class="score">النقاط: <span id="quizScore">0</span></div>
+            <div class="question" id="quizQuestion"></div>
+            <div class="options" id="quizOptions"></div>
+            <div class="result" id="quizResult"></div>
+            <div id="achievementContainer"></div>
+        </div>
+        
+        <!-- لعبة تحدي الوقت -->
+        <div class="game-container" id="timerGame">
+            <button class="back-btn" onclick="backToMenu()">← العودة</button>
+            <div class="timer">الوقت المتبقي: <span id="timeLeft">60</span> ثانية</div>
+            <div class="score">النقاط: <span id="timerScore">0</span></div>
+            <div class="question">اكتب أسماء الأطعمة بسرعة!</div>
+            <input type="text" id="foodInput" placeholder="اكتب اسم الطعام واضغط Enter" style="width: 100%; padding: 15px; font-size: 18px; border: 2px solid #667eea; border-radius: 10px; margin: 20px 0;">
+            <div id="foodList" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+            <div class="result" id="timerResult"></div>
+        </div>
+        
+        <!-- لعبة الذاكرة -->
+        <div class="game-container" id="memoryGame">
+            <button class="back-btn" onclick="backToMenu()">← العودة</button>
+            <div class="score">النقاط: <span id="memoryScore">0</span></div>
+            <div class="question">اعثر على الأزواج المتطابقة!</div>
+            <div id="memoryBoard" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0;"></div>
+            <div class="result" id="memoryResult"></div>
+        </div>
+        
+        <!-- لوحة الصدارة -->
+        <div class="leaderboard">
+            <h3 style="text-align: center;">🏆 لوحة الصدارة اليومية</h3>
+            <div id="leaderboardList"></div>
+        </div>
+    </div>
+
+    <script>
+        // نظام حفظ البيانات
+        const GameData = {
+            load() {
+                const data = JSON.parse(localStorage.getItem('cookingGameData') || '{}');
+                return {
+                    totalScore: data.totalScore || 0,
+                    level: data.level || 1,
+                    gamesPlayed: data.gamesPlayed || 0,
+                    lastPlayed: data.lastPlayed || null,
+                    streak: data.streak || 0,
+                    dailyQuestions: data.dailyQuestions || null,
+                    achievements: data.achievements || []
+                };
+            },
+            
+            save(data) {
+                localStorage.setItem('cookingGameData', JSON.stringify(data));
+            },
+            
+            updateScore(points) {
+                const data = this.load();
+                data.totalScore += points;
+                data.gamesPlayed++;
+                
+                // تحديث المستوى
+                const newLevel = Math.floor(data.totalScore / 100) + 1;
+                if (newLevel > data.level) {
+                    data.level = newLevel;
+                    showAchievement(`🎉 مبروك! وصلت للمستوى ${newLevel}!`);
+                }
+                
+                // تحديث الأيام المتتالية
+                const today = new Date().toDateString();
+                if (data.lastPlayed !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    
+                    if (data.lastPlayed === yesterday.toDateString()) {
+                        data.streak++;
+                    } else {
+                        data.streak = 1;
+                    }
+                    data.lastPlayed = today;
+                }
+                
+                this.save(data);
+                updateUI();
+            }
+        };
+        
+        // تحديث واجهة المستخدم
+        function updateUI() {
+            const data = GameData.load();
+            document.getElementById('totalScore').textContent = data.totalScore;
+            document.getElementById('userLevel').textContent = data.level;
+            document.getElementById('gamesPlayed').textContent = data.gamesPlayed;
+            document.getElementById('streak').textContent = data.streak;
+            
+            const progress = (data.totalScore % 100);
+            document.getElementById('levelProgress').style.width = progress + '%';
+            document.getElementById('pointsToNext').textContent = 100 - progress;
+            
+            // تحديث اسم المستخدم حسب المستوى
+            const titles = ['طاهٍ مبتدئ', 'طاهٍ ماهر', 'شيف محترف', 'ماستر شيف', 'أسطورة الطبخ'];
+            const titleIndex = Math.min(Math.floor(data.level / 5), titles.length - 1);
+            document.getElementById('username').textContent = titles[titleIndex];
+        }
+        
+        // عرض الإنجازات
+        function showAchievement(message) {
+            const container = document.getElementById('achievementContainer') || document.body;
+            const div = document.createElement('div');
+            div.className = 'achievement';
+            div.textContent = message;
+            container.appendChild(div);
+            
+            setTimeout(() => div.remove(), 3000);
+        }
+        
+        // أسئلة يومية متغيرة
+        const allQuestions = {
+            easy: [
+                { q: "ما هو المكون الأساسي للخبز؟", o: ["الدقيق", "السكر", "الملح", "الزيت"], c: 0 },
+                { q: "ما هو لون الطماطم الناضجة؟", o: ["أحمر", "أخضر", "أصفر", "برتقالي"], c: 0 },
+                { q: "ما هي الفاكهة الأكثر شعبية؟", o: ["التفاح", "الموز", "البرتقال", "العنب"], c: 1 }
+            ],
+            medium: [
+                { q: "كم دقيقة تحتاج لسلق البيض؟", o: ["2-3", "5-7", "10-12", "15-20"], c: 2 },
+                { q: "ما هو أفضل زيت للقلي؟", o: ["زيتون", "ذرة", "عباد شمس", "جوز هند"], c: 1 },
+                { q: "كم كوب ماء يحتاج كوب الأرز؟", o: ["نصف", "واحد", "اثنين", "ثلاثة"], c: 2 }
+            ],
+            hard: [
+                { q: "ما هي درجة حرارة كراميل السكر؟", o: ["100°C", "150°C", "170°C", "200°C"], c: 2 },
+                { q: "ما هو وقت تخمير العجين المثالي؟", o: ["15 دقيقة", "30 دقيقة", "ساعة", "ساعتين"], c: 2 },
+                { q: "ما هي نسبة الملح الصحية يومياً؟", o: ["2 جرام", "5 جرام", "10 جرام", "15 جرام"], c: 1 }
+            ]
+        };
+        
+        function getDailyQuestions() {
+            const data = GameData.load();
+            const today = new Date().toDateString();
+            
+            if (data.dailyQuestions && data.dailyQuestions.date === today) {
+                return data.dailyQuestions.questions;
+            }
+            
+            // توليد أسئلة جديدة
+            const seed = new Date().getDate();
+            const questions = [];
+            
+            Object.values(allQuestions).forEach(category => {
+                const shuffled = category.sort(() => 0.5 - Math.random());
+                questions.push(...shuffled.slice(0, 2));
+            });
+            
+            const dailyQuestions = { date: today, questions };
+            data.dailyQuestions = dailyQuestions;
+            GameData.save(data);
+            
+            return questions;
+        }
+        
+        // لعبة الاختبار
+        let currentQuestions = [];
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let difficulty = 'easy';
+        
+        function setDifficulty(level) {
+            difficulty = level;
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        function startQuiz() {
+            document.getElementById('gamesMenu').style.display = 'none';
+            document.getElementById('quizGame').classList.add('active');
+            
+            currentQuestions = getDailyQuestions();
+            currentQuestion = 0;
+            quizScore = 0;
+            
+            document.getElementById('quizScore').textContent = quizScore;
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            if (currentQuestion >= currentQuestions.length) {
+                showQuizResult();
+                return;
+            }
+            
+            const q = currentQuestions[currentQuestion];
+            document.getElementById('quizQuestion').textContent = q.q;
+            document.getElementById('quizResult').textContent = '';
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            q.o.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+        
+        function checkAnswer(selected) {
+            const q = currentQuestions[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === q.c) btn.classList.add('correct');
+                if (index === selected && selected !== q.c) btn.classList.add('wrong');
+            });
+            
+            if (selected === q.c) {
+                const points = difficulty === 'hard' ? 20 : difficulty === 'medium' ? 15 : 10;
+                quizScore += points;
+                document.getElementById('quizScore').textContent = quizScore;
+                document.getElementById('quizResult').textContent = `✓ صحيح! +${points} نقطة`;
+                document.getElementById('quizResult').className = 'result success';
+            } else {
+                document.getElementById('quizResult').textContent = '✗ خطأ!';
+                document.getElementById('quizResult').className = 'result fail';
+            }
+            
+            setTimeout(() => {
+                currentQuestion++;
+                loadQuestion();
+            }, 1500);
+        }
+        
+        function showQuizResult() {
+            GameData.updateScore(quizScore);
+            
+            document.getElementById('quizQuestion').textContent = 'انتهى الاختبار!';
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('quizResult').textContent = 
+                `حصلت على ${quizScore} نقطة!`;
+            document.getElementById('quizResult').className = 'result success';
+        }
+        
+        // لعبة تحدي الوقت
+        let timerInterval;
+        let foodsEntered = [];
+        
+        function startTimer() {
+            document.getElementById('gamesMenu').style.display = 'none';
+            document.getElementById('timerGame').classList.add('active');
+            
+            let timeLeft = 60;
+            foodsEntered = [];
+            
+            document.getElementById('timeLeft').textContent = timeLeft;
+            document.getElementById('timerScore').textContent = 0;
+            document.getElementById('foodList').innerHTML = '';
+            document.getElementById('foodInput').value = '';
+            document.getElementById('foodInput').focus();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeLeft').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endTimerGame();
+                }
+            }, 1000);
+            
+            document.getElementById('foodInput').onkeypress = (e) => {
+                if (e.key === 'Enter') {
+                    const input = document.getElementById('foodInput');
+                    const food = input.value.trim();
+                    
+                    if (food && !foodsEntered.includes(food)) {
+                        foodsEntered.push(food);
+                        
+                        const span = document.createElement('span');
+                        span.style.cssText = 'background: #667eea; color: white; padding: 8px 15px; border-radius: 20px;';
+                        span.textContent = food;
+                        document.getElementById('foodList').appendChild(span);
+                        
+                        const score = foodsEntered.length * 5;
+                        document.getElementById('timerScore').textContent = score;
+                    }
+                    input.value = '';
+                }
+            };
+        }
+        
+        function endTimerGame() {
+            const score = foodsEntered.length * 5;
+            GameData.updateScore(score);
+            
+            document.getElementById('foodInput').disabled = true;
+            document.getElementById('timerResult').textContent = 
+                `انتهى الوقت! حصلت على ${score} نقطة من ${foodsEntered.length} كلمة`;
+            document.getElementById('timerResult').className = 'result success';
+        }
+        
+        // لعبة الذاكرة
+        const memoryEmojis = ['🍕', '🍔', '🍟', '🌭', '🍿', '🧁', '🍩', '🍪'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        function startMemory() {
+            document.getElementById('gamesMenu').style.display = 'none';
+            document.getElementById('memoryGame').classList.add('active');
+            
+            memoryCards = [...memoryEmojis, ...memoryEmojis].sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            
+            memoryCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: #667eea; color: white; font-size: 40px; height: 100px; display: flex; align-items: center; justify-content: center; border-radius: 10px; cursor: pointer;';
+                card.textContent = '?';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.onclick = () => flipCard(card);
+                board.appendChild(card);
+            });
+            
+            document.getElementById('memoryScore').textContent = 0;
+        }
+        
+        function flipCard(card) {
+            if (flippedCards.length >= 2 || card.classList.contains('flipped')) return;
+            
+            card.textContent = card.dataset.emoji;
+            card.classList.add('flipped');
+            flippedCards.push(card);
+            
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 500);
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                matchedPairs++;
+                const score = matchedPairs * 10;
+                document.getElementById('memoryScore').textContent = score;
+                
+                if (matchedPairs === memoryEmojis.length) {
+                    GameData.updateScore(score);
+                    document.getElementById('memoryResult').textContent = `🎉 فزت! حصلت على ${score} نقطة`;
+                    document.getElementById('memoryResult').className = 'result success';
+                }
+            } else {
+                card1.textContent = '?';
+                card2.textContent = '?';
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+            
+            flippedCards = [];
+        }
+        
+        function backToMenu() {
+            document.querySelectorAll('.game-container').forEach(g => g.classList.remove('active'));
+            document.getElementById('gamesMenu').style.display = 'grid';
+            if (timerInterval) clearInterval(timerInterval);
+        }
+        
+        // تهيئة عند التحميل
+        updateUI();
+        
+        // محاكاة لوحة الصدارة
+        const leaderboard = [
+            { name: 'أحمد', score: 450 },
+            { name: 'فاطمة', score: 380 },
+            { name: 'محمد', score: 320 },
+            { name: 'سارة', score: 280 },
+            { name: 'أنت', score: GameData.load().totalScore }
+        ].sort((a, b) => b.score - a.score);
+        
+        const leaderboardList = document.getElementById('leaderboardList');
+        leaderboard.forEach((player, index) => {
+            const div = document.createElement('div');
+            div.className = 'leaderboard-item';
+            div.innerHTML = `
+                <span class="rank">#${index + 1}</span>
+                <span>${player.name}</span>
+                <span>${player.score} نقطة</span>
+            `;
+            leaderboardList.appendChild(div);
+        });
+    </script>
+</body>
+</html>
